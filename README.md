@@ -1,5 +1,7 @@
 ﻿# GitHub Data Stack — dbt + DuckDB medallion pipeline
 
+[![dbt tests](https://github.com/asenabeshiktepeli/github-data-stack/actions/workflows/dbt.yml/badge.svg)](https://github.com/asenabeshiktepeli/github-data-stack/actions/workflows/dbt.yml)
+
 A small, fully local data stack that tracks my own GitHub repositories (traffic, clones, referrers) and the wider GitHub trend of newly created repositories. It runs every morning on my laptop, tests every layer, and only builds the reporting tables when the tests pass.
 
 Built to learn and show modern data engineering practice on real data: layered modelling, data tests, contracts and freshness checks.
@@ -50,3 +52,7 @@ The CSV collectors (GitHub REST + Search API) run before this, scheduled daily w
 - GitHub keeps traffic data for only 14 days, so the pipeline keeps its own history with daily snapshots.
 - Raw counts can mislead. Checking a trend claim against GitHub search showed one topic grew 17x in a month, yet fewer than 0.2% of those new repos reached 50 stars: volume is not interest.
 - Tests that block the gold layer caught a deliberately injected duplicate before it reached the reports.
+
+## CI
+
+Every push runs the full pipeline on GitHub Actions with a small synthetic dataset in `ci/sample_data`: bronze load, all models and all 26 data tests.

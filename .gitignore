@@ -12,3 +12,6 @@ __pycache__/
 data/
 .user.yml
 .env
+
+# CI icin sentetik ornek veri
+!ci/sample_data/*.csv

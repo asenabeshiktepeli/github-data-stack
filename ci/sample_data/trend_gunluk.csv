@@ -1,0 +1,21 @@
+date,repo,stars,forks,language,topics,description,created_at,url
+2026-12-13,example0/project0,500,5,Python,llm|ai-agents,Synthetic sample repo,2026-12-10,https://example.com/0
+2026-12-13,example1/project1,460,5,Rust,rust|cli,Synthetic sample repo,2026-12-10,https://example.com/1
+2026-12-13,example2/project2,420,5,TypeScript,mcp,Synthetic sample repo,2026-12-10,https://example.com/2
+2026-12-13,example3/project3,380,5,,data-engineering|dbt,Synthetic sample repo,2026-12-10,https://example.com/3
+2026-12-13,example4/project4,340,5,Python,llm|ai-agents,Synthetic sample repo,2026-12-10,https://example.com/4
+2026-12-13,example5/project5,300,5,Rust,rust|cli,Synthetic sample repo,2026-12-10,https://example.com/5
+2026-12-13,example6/project6,260,5,TypeScript,mcp,Synthetic sample repo,2026-12-10,https://example.com/6
+2026-12-13,example7/project7,220,5,,data-engineering|dbt,Synthetic sample repo,2026-12-10,https://example.com/7
+2026-12-13,example8/project8,180,5,Python,llm|ai-agents,Synthetic sample repo,2026-12-10,https://example.com/8
+2026-12-13,example9/project9,140,5,Rust,rust|cli,Synthetic sample repo,2026-12-10,https://example.com/9
+2026-12-14,example0/project0,500,5,Python,llm|ai-agents,Synthetic sample repo,2026-12-10,https://example.com/0
+2026-12-14,example1/project1,467,5,Rust,rust|cli,Synthetic sample repo,2026-12-10,https://example.com/1
+2026-12-14,example2/project2,434,5,TypeScript,mcp,Synthetic sample repo,2026-12-10,https://example.com/2
+2026-12-14,example3/project3,401,5,,data-engineering|dbt,Synthetic sample repo,2026-12-10,https://example.com/3
+2026-12-14,example4/project4,368,5,Python,llm|ai-agents,Synthetic sample repo,2026-12-10,https://example.com/4
+2026-12-14,example5/project5,335,5,Rust,rust|cli,Synthetic sample repo,2026-12-10,https://example.com/5
+2026-12-14,example6/project6,302,5,TypeScript,mcp,Synthetic sample repo,2026-12-10,https://example.com/6
+2026-12-14,example7/project7,269,5,,data-engineering|dbt,Synthetic sample repo,2026-12-10,https://example.com/7
+2026-12-14,example8/project8,236,5,Python,llm|ai-agents,Synthetic sample repo,2026-12-10,https://example.com/8
+2026-12-14,example9/project9,203,5,Rust,rust|cli,Synthetic sample repo,2026-12-10,https://example.com/9

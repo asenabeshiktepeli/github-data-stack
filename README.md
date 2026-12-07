@@ -32,7 +32,7 @@ flowchart LR
 
 ## Quality checks
 
-- 26 data tests (unique keys, not null, accepted values, custom non-negative and unique-combination tests)
+- 6 Python unit tests for the loader (pytest) and 26 data tests (unique keys, not null, accepted values, custom non-negative and unique-combination tests)
 - Data contracts on gold tables
 - Source freshness: warn after 2 days, error after 7
 - Gold models are skipped automatically if an upstream test fails

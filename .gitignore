@@ -1,0 +1,14 @@
+﻿# local only
+.venv/
+venv/
+*.duckdb
+*.duckdb.wal
+target/
+logs/
+dbt_packages/
+__pycache__/
+*.pyc
+*.csv
+data/
+.user.yml
+.env

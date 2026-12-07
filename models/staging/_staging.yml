@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_repolar
+    description: "Her repo için günlük anlık durum (tipleri düzeltilmiş)."
+    data_tests:
+      - benzersiz_kombinasyon: {arguments: {sutunlar: [gun, repo]}}
+    columns:
+      - name: gun
+        data_tests: [not_null]
+      - name: repo
+        data_tests: [not_null]
+      - name: yildiz
+        data_tests: [not_null, negatif_olamaz]
+
+  - name: stg_goruntulenme
+    description: "Günlük görüntülenme; her repo için her günde tek satır."
+    data_tests:
+      - benzersiz_kombinasyon: {arguments: {sutunlar: [gun, repo]}}
+    columns:
+      - name: goruntulenme
+        data_tests: [not_null, negatif_olamaz]
+      - name: tekil_ziyaretci
+        data_tests: [not_null, negatif_olamaz]
+
+  - name: stg_klon
+    data_tests:
+      - benzersiz_kombinasyon: {arguments: {sutunlar: [gun, repo]}}
+
+  - name: stg_yonlendiren
+    data_tests:
+      - benzersiz_kombinasyon: {arguments: {sutunlar: [anlik_gorunum_gunu, repo, yonlendiren]}}
+    columns:
+      - name: kaynak_turu
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Kendi sitem', 'GitHub içi', 'LinkedIn', 'Arama motoru', 'Diğer']
+
+  - name: stg_trend
+    description: "Günlük GitHub Nabzı anlık görüntüsü; her gün için her repo tek satır."
+    data_tests:
+      - benzersiz_kombinasyon: {arguments: {sutunlar: [gun, repo]}}
+    columns:
+      - name: yildiz
+        data_tests: [not_null, negatif_olamaz]

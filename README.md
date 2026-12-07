@@ -1,0 +1,52 @@
+﻿# GitHub Data Stack — dbt + DuckDB medallion pipeline
+
+A small, fully local data stack that tracks my own GitHub repositories (traffic, clones, referrers) and the wider GitHub trend of newly created repositories. It runs every morning on my laptop, tests every layer, and only builds the reporting tables when the tests pass.
+
+Built to learn and show modern data engineering practice on real data: layered modelling, data tests, contracts and freshness checks.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[GitHub REST API<br/>own repos + Search API] -->|daily CSV| B[(Bronze<br/>raw, all text)]
+  B --> C[(Silver<br/>staging views:<br/>types, cleaning)]
+  C --> D[(Gold<br/>tested marts)]
+  D --> E[Analysis]
+```
+
+| Layer | What happens | Where |
+|---|---|---|
+| Bronze | CSVs loaded as text, with load time and source file | `yukle.py` |
+| Silver | Types, cleaning, labels (e.g. referrer type) | `models/staging/` |
+| Gold | Reporting tables with enforced contracts | `models/marts/` |
+
+## Models (names are in Turkish)
+
+- `gunluk_trafik` — daily views and clones per repo
+- `repo_performansi` — last 7 days vs previous 7 days per repo
+- `trafik_kaynaklari` — where visitors come from (own site, GitHub, LinkedIn, search, other)
+- `trend_konular` / `trend_diller` — topics and languages of the most-starred new repos
+- `yukselen_repolar` — fastest-rising repos between two daily snapshots
+
+## Quality checks
+
+- 26 data tests (unique keys, not null, accepted values, custom non-negative and unique-combination tests)
+- Data contracts on gold tables
+- Source freshness: warn after 2 days, error after 7
+- Gold models are skipped automatically if an upstream test fails
+
+## Run
+
+```powershell
+python -m venv .venv; .venv\Scripts\activate
+pip install dbt-core dbt-duckdb duckdb
+.\calistir.ps1   # load bronze -> dbt build -> freshness -> docs
+```
+
+The CSV collectors (GitHub REST + Search API) run before this, scheduled daily with Windows Task Scheduler. Data files and the database are not committed.
+
+## What I learned
+
+- GitHub keeps traffic data for only 14 days, so the pipeline keeps its own history with daily snapshots.
+- Raw counts can mislead. Checking a trend claim against GitHub search showed one topic grew 17x in a month, yet fewer than 0.2% of those new repos reached 50 stars: volume is not interest.
+- Tests that block the gold layer caught a deliberately injected duplicate before it reached the reports.

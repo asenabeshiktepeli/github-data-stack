@@ -1,0 +1,17 @@
+name: veri_yigini
+version: "1.0.0"
+profile: veri_yigini
+model-paths: ["models"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+target-path: target
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  veri_yigini:
+    staging:
+      +schema: silver
+      +materialized: view
+    marts:
+      +schema: gold
+      +materialized: table

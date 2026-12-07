@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Ham GitHub verisi. gh_veri.py her gün GitHub API'sinden çeker, yukle.py hiç değiştirmeden buraya koyar."
+    schema: bronze
+    loaded_at_field: _yuklenme_zamani
+    freshness:
+      warn_after: {count: 2, period: day}
+      error_after: {count: 7, period: day}
+    tables:
+      - name: repolar
+        description: "Her gün her reponun anlık durumu (yıldız, fork, dil...)."
+      - name: goruntulenme
+        description: "Günlük görüntülenme ve tekil ziyaretçi (GitHub 14 gün tutar; biz biriktiriyoruz)."
+      - name: klon
+        description: "Günlük klon sayıları."
+      - name: yonlendiren
+        description: "Ziyaretçileri getiren siteler; her çalıştırmada son 14 günün anlık görüntüsü."
+      - name: trend
+        description: "GitHub Nabzı: her gün, son 7 günde açılıp en çok yıldız alan 100 repo (GitHub Search API). Yeni projelerdeki ilgiyi gösterir; eski popüler projeleri kapsamaz."

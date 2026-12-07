@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: gunluk_trafik
+    description: "Gün bazında tüm repoların toplam trafiği. Panel ve trend grafikleri buradan okur."
+    config:
+      contract: {enforced: true}
+    data_tests:
+      - benzersiz_kombinasyon: {arguments: {sutunlar: [gun]}}
+    columns:
+      - {name: gun, data_type: date, constraints: [{type: not_null}]}
+      - {name: goruntulenme, data_type: hugeint}
+      - {name: tekil_ziyaretci, data_type: hugeint}
+      - {name: klon, data_type: hugeint}
+      - {name: ziyaret_alan_repo, data_type: bigint}
+
+  - name: repo_performansi
+    description: "Her reponun son 7 günü ve bir önceki 7 günle karşılaştırması. Değişim yüzdesi, önceki dönem 0 ise boş bırakılır (sıfıra bölme yok)."
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: repo
+        data_type: varchar
+        constraints: [{type: not_null}]
+        data_tests: [unique]
+      - {name: dil, data_type: varchar}
+      - {name: yildiz, data_type: integer}
+      - {name: son_push, data_type: date}
+      - name: goruntulenme_7g
+        data_type: hugeint
+        data_tests: [negatif_olamaz]
+      - {name: tekil_7g, data_type: hugeint}
+      - {name: goruntulenme_onceki_7g, data_type: hugeint}
+      - {name: degisim_yuzde, data_type: double}
+      - {name: goruntulenme_toplam, data_type: hugeint}
+      - {name: ilk_veri_gunu, data_type: date}
+      - {name: veri_gun_sayisi, data_type: bigint}
+
+  - name: trafik_kaynaklari
+    description: "Son ölçüme göre ziyaretçileri getiren kaynak türleri (Kendi sitem, GitHub içi, LinkedIn, Arama motoru, Diğer)."
+    data_tests:
+      - benzersiz_kombinasyon: {arguments: {sutunlar: [kaynak_turu, repo]}}
+
+  - name: trend_konular
+    description: "GitHub Nabzı: son ölçümde yeni popüler repolardaki konu etiketleri. Yıldız ilgiyi gösterir, kullanımı değil."
+    columns:
+      - name: konu
+        data_tests: [unique, not_null]
+
+  - name: trend_diller
+    description: "GitHub Nabzı: yeni popüler repoların dil dağılımı (yüzde payıyla)."
+    columns:
+      - name: dil
+        data_tests: [unique, not_null]
+
+  - name: yukselen_repolar
+    description: "GitHub Nabzı: iki ardışık ölçüm arasında en çok yıldız kazanan repolar (ivme). Tek günlük veri varken boştur."
+    columns:
+      - name: repo
+        data_tests: [unique]
+      - name: kazanilan_yildiz
+        data_tests: [not_null]

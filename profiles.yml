@@ -1,0 +1,7 @@
+veri_yigini:
+  target: yerel
+  outputs:
+    yerel:
+      type: duckdb
+      path: veri.duckdb
+      threads: 4

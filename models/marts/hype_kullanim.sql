@@ -1,5 +1,7 @@
 -- Hype vs. Usage: her arac icin ilgi (GitHub yildizi) ile kullanim (son 30 gun indirme) karsilastirmasi.
 -- Siralar ekosistem icinde hesaplanir: PyPI ve npm indirmeleri birbiriyle karsilastirilamaz.
+-- kategori_* sutunlari ayni turdeki araclari karsilastirir (framework ile framework, SDK ile SDK):
+-- SDK'lar baska araclarin bagimliligi olarak indirilir ve az yildiz alir; genel sira bu yuzden yaniltabilir.
 with son_gun as (
     select ekosistem, max(gun) as gun from {{ ref('stg_paket_indirme') }} group by 1
 ),
@@ -53,6 +55,11 @@ select
     cast(rank() over (partition by ekosistem order by indirme_30g desc) as integer) as kullanim_sirasi,
     cast(rank() over (partition by ekosistem order by indirme_30g desc)
        - rank() over (partition by ekosistem order by yildiz desc nulls last) as integer) as hype_farki,
+    cast(rank() over (partition by ekosistem, kategori order by yildiz desc nulls last) as integer) as kategori_ilgi_sirasi,
+    cast(rank() over (partition by ekosistem, kategori order by indirme_30g desc) as integer) as kategori_kullanim_sirasi,
+    cast(rank() over (partition by ekosistem, kategori order by indirme_30g desc)
+       - rank() over (partition by ekosistem, kategori order by yildiz desc nulls last) as integer) as kategori_hype_farki,
+    count(*) over (partition by ekosistem, kategori) as kategori_arac_sayisi,
     gun_sayisi_30g,
     indirme_son_gun,
     yildiz_gunu

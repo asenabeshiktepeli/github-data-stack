@@ -14,6 +14,9 @@ DOSYALAR = {
     "klon": "klon_gunluk.csv",
     "yonlendiren": "yonlendiren_siteler.csv",
     "trend": "trend_gunluk.csv",
+    "pypi": "pypi_gunluk.csv",
+    "npm": "npm_gunluk.csv",
+    "arac_github": "arac_github_gunluk.csv",
 }
 
 

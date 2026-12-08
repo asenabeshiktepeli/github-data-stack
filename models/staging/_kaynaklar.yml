@@ -19,3 +19,9 @@ sources:
         description: "Ziyaretçileri getiren siteler; her çalıştırmada son 14 günün anlık görüntüsü."
       - name: trend
         description: "GitHub Nabzı: her gün, son 7 günde açılıp en çok yıldız alan 100 repo (GitHub Search API). Yeni projelerdeki ilgiyi gösterir; eski popüler projeleri kapsamaz."
+      - name: pypi
+        description: "Hype vs. Usage: PyPI gunluk indirmeleri (pypistats, aynalar haric)."
+      - name: npm
+        description: "Hype vs. Usage: npm gunluk indirmeleri (api.npmjs.org)."
+      - name: arac_github
+        description: "Hype vs. Usage: izlenen araclarin repolarindaki gunluk yildiz anlik goruntusu."

@@ -44,3 +44,22 @@ models:
     columns:
       - name: yildiz
         data_tests: [not_null, negatif_olamaz]
+
+  - name: stg_paket_indirme
+    description: "Hype vs. Usage: PyPI + npm gunluk indirmeleri."
+    data_tests:
+      - benzersiz_kombinasyon: {arguments: {sutunlar: [gun, ekosistem, paket]}}
+    columns:
+      - name: ekosistem
+        data_tests:
+          - accepted_values: {arguments: {values: ['pypi', 'npm']}}
+      - name: indirme
+        data_tests: [not_null, negatif_olamaz]
+
+  - name: stg_arac_github
+    description: "Izlenen araclarin repolari icin gunluk yildiz anlik goruntusu."
+    data_tests:
+      - benzersiz_kombinasyon: {arguments: {sutunlar: [gun, repo]}}
+    columns:
+      - name: yildiz
+        data_tests: [not_null, negatif_olamaz]

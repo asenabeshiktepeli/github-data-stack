@@ -1,0 +1,15 @@
+version: 2
+
+seeds:
+  - name: araclar
+    description: "Izlenen araclar: paket adi ve GitHub reposu PyPI/npm resmi kayitlarindan dogrulandi (2026-12-08)."
+    columns:
+      - name: arac
+        data_tests: [unique, not_null]
+      - name: ekosistem
+        data_tests:
+          - accepted_values: {arguments: {values: ['pypi', 'npm']}}
+      - name: paket
+        data_tests: [not_null]
+      - name: github_repo
+        data_tests: [not_null]

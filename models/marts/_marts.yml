@@ -60,3 +60,16 @@ models:
         data_tests: [unique]
       - name: kazanilan_yildiz
         data_tests: [not_null]
+
+  - name: hype_kullanim
+    description: "Hype vs. Usage: arac basina GitHub yildizi (ilgi) ile son 30 gun indirmesi (kullanim). Siralar ekosistem icinde. hype_farki > 0: konusuldugu kadar kullanilmiyor; < 0: konusuldugundan cok kullaniliyor. Indirmeler CI ve aynalardan da gelir; mutlak sayi degil fark ve degisim yorumlanir."
+    columns:
+      - name: arac
+        data_tests: [unique, not_null]
+      - name: indirme_30g
+        data_tests: [not_null, negatif_olamaz]
+
+  - name: indirme_haftalik
+    description: "Arac basina tam haftalik indirme (7 gunu eksiksiz haftalar)."
+    data_tests:
+      - benzersiz_kombinasyon: {arguments: {sutunlar: [arac, hafta]}}

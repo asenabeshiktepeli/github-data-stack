@@ -52,20 +52,21 @@ base = alt.Chart(d).encode(
     y=alt.Y("indirme_30g:Q", scale=alt.Scale(type="log"), title="Downloads, last 30 days"),
 )
 points = base.mark_circle(size=140).encode(
-    color=alt.Color("kategori:N", title="Category"),
+    color=alt.Color("kategori:N", title="Category", scale=alt.Scale(scheme="tableau10")),
     tooltip=["arac", "paket", "yildiz", alt.Tooltip("indirme_30g:Q", format=",.0f"),
              "indirme_buyume_yuzde"],
 )
-labels = base.mark_text(align="left", dx=9, fontSize=11).encode(text="arac")
+labels = base.mark_text(align="left", dx=9, fontSize=12).encode(
+    text="arac", color=alt.Color("kategori:N", scale=alt.Scale(scheme="tableau10"), legend=None))
 st.altair_chart((points + labels).properties(height=440))
 
 st.subheader("Download growth vs. prior 30 days (%)")
 bars = alt.Chart(g).mark_bar().encode(
     x=alt.X("indirme_buyume_yuzde:Q", title="%"),
-    y=alt.Y("arac:N", sort="-x", title=None),
+    y=alt.Y("arac:N", sort="-x", title=None, axis=alt.Axis(labelOverlap=False, labelLimit=260)),
     color=alt.condition("datum.indirme_buyume_yuzde >= 0", alt.value("#2a9d8f"), alt.value("#e76f51")),
 )
-st.altair_chart(bars.properties(height=max(160, 28 * len(g))))
+st.altair_chart(bars.properties(height=max(180, 34 * len(g))))
 
 st.subheader("Table")
 st.dataframe(

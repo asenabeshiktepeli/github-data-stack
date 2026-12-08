@@ -1,0 +1,21 @@
+arac,ekosistem,paket,github_repo,kategori,not_
+dbt (Python),pypi,dbt-core,dbt-labs/dbt-core,veri,
+DuckDB (Python),pypi,duckdb,duckdb/duckdb,veri,PyPI kaydi duckdb/duckdb-python gosteriyor; ilgi icin ana repo kullanildi
+Polars,pypi,polars,pola-rs/polars,veri,
+pandas,pypi,pandas,pandas-dev/pandas,veri,kontrol: yerlesik arac
+Great Expectations,pypi,great-expectations,fivetran/great_expectations,veri,
+Dagster,pypi,dagster,dagster-io/dagster,veri,
+Streamlit,pypi,streamlit,streamlit/streamlit,veri,
+FastAPI,pypi,fastapi,fastapi/fastapi,web,kontrol: yerlesik arac
+LangChain (Python),pypi,langchain,langchain-ai/langchain,ai-framework,
+LlamaIndex,pypi,llama-index,run-llama/llama_index,ai-framework,
+CrewAI,pypi,crewai,crewAIInc/crewAI,ai-ajan,
+Pydantic AI,pypi,pydantic-ai,pydantic/pydantic-ai,ai-ajan,
+MCP SDK (Python),pypi,mcp,modelcontextprotocol/python-sdk,ai-ajan,
+OpenAI SDK (Python),pypi,openai,openai/openai-python,ai-sdk,
+Anthropic SDK (Python),pypi,anthropic,anthropics/anthropic-sdk-python,ai-sdk,
+MCP SDK (TypeScript),npm,@modelcontextprotocol/sdk,modelcontextprotocol/typescript-sdk,ai-ajan,
+Vercel AI SDK,npm,ai,vercel/ai,ai-sdk,
+LangChain (JS),npm,langchain,langchain-ai/langchainjs,ai-framework,
+Anthropic SDK (TypeScript),npm,@anthropic-ai/sdk,anthropics/anthropic-sdk-typescript,ai-sdk,
+OpenAI SDK (Node),npm,openai,openai/openai-node,ai-sdk,

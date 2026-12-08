@@ -15,3 +15,6 @@ data/
 
 # CI icin sentetik ornek veri
 !ci/sample_data/*.csv
+
+# Hype vs. Usage arac listesi (veri degil, ayar)
+!seeds/*.csv

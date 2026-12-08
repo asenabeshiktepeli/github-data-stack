@@ -7,14 +7,14 @@ Great Expectations,pypi,great-expectations,fivetran/great_expectations,veri,
 Dagster,pypi,dagster,dagster-io/dagster,veri,
 Streamlit,pypi,streamlit,streamlit/streamlit,veri,
 FastAPI,pypi,fastapi,fastapi/fastapi,web,kontrol: yerlesik arac
-LangChain (Python),pypi,langchain,langchain-ai/langchain,ai-framework,
-LlamaIndex,pypi,llama-index,run-llama/llama_index,ai-framework,
-CrewAI,pypi,crewai,crewAIInc/crewAI,ai-ajan,
-Pydantic AI,pypi,pydantic-ai,pydantic/pydantic-ai,ai-ajan,
-MCP SDK (Python),pypi,mcp,modelcontextprotocol/python-sdk,ai-ajan,
+LangChain (Python),pypi,langchain-core,langchain-ai/langchain,ai-framework,kullanim cekirdek paketten: langchain bu pakete bagli; langgraph gibi eklentiler de indirir (ekosistem kullanimi)
+LlamaIndex,pypi,llama-index-core,run-llama/llama_index,ai-framework,kullanim cekirdek paketten: llama-index bu pakete bagli; eklentiler de indirir (ekosistem kullanimi)
+CrewAI,pypi,crewai-core,crewAIInc/crewAI,ai-ajan,kullanim cekirdek paketten: crewai bu pakete bagli (ekosistem kullanimi)
+Pydantic AI,pypi,pydantic-ai-slim,pydantic/pydantic-ai,ai-ajan,kullanim cekirdek paketten: pydantic-ai bu pakete bagli (ekosistem kullanimi)
+MCP SDK (Python),pypi,mcp,modelcontextprotocol/python-sdk,ai-sdk,
 OpenAI SDK (Python),pypi,openai,openai/openai-python,ai-sdk,
 Anthropic SDK (Python),pypi,anthropic,anthropics/anthropic-sdk-python,ai-sdk,
-MCP SDK (TypeScript),npm,@modelcontextprotocol/sdk,modelcontextprotocol/typescript-sdk,ai-ajan,
+MCP SDK (TypeScript),npm,@modelcontextprotocol/sdk,modelcontextprotocol/typescript-sdk,ai-sdk,
 Vercel AI SDK,npm,ai,vercel/ai,ai-sdk,
 LangChain (JS),npm,langchain,langchain-ai/langchainjs,ai-framework,
 Anthropic SDK (TypeScript),npm,@anthropic-ai/sdk,anthropics/anthropic-sdk-typescript,ai-sdk,

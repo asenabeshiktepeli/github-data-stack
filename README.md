@@ -67,3 +67,12 @@ Do the AI and data tools people talk about get used? For 20 tools (15 PyPI, 5 np
 - `hype_kullanim`: ranks within each ecosystem and within each category (frameworks with frameworks, SDKs with SDKs, because SDKs are pulled in as dependencies and rarely starred); `hype_farki` > 0 means a tool ranks higher on stars than on downloads.
 - `indirme_haftalik`: complete weeks only.
 - Limits: downloads include CI runs and automated installs, and stars can be bought. Read the ranks and the changes, not the absolute numbers. PyPI and npm downloads are not compared with each other.
+
+## Panel
+
+Interactive Hype vs. Usage panel (Streamlit):
+
+```bash
+pip install -r requirements-app.txt
+streamlit run app.py
+```

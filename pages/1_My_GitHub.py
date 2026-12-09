@@ -50,8 +50,9 @@ for col, name, title in [(left, "repo_performansi", "Repos"), (right, "trafik_ka
         try:
             df = q(f"select * from gold.{name}")
             n = num_cols(df)
-            if n:
-                df = df.sort_values(n[0], ascending=False)
+            key = next((c for c in ("goruntulenme_toplam", "ziyaret_14g", "goruntulenme_7g") if c in df.columns), n[0] if n else None)
+            if key:
+                df = df.sort_values(key, ascending=False)
             st.dataframe(df, hide_index=True)
         except Exception as e:
             st.info(f"{name}: {e}")

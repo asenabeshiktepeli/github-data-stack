@@ -1,6 +1,7 @@
 # GitHub Data Stack — dbt + DuckDB medallion pipeline
 
 [![dbt tests](https://github.com/asenabeshiktepeli/github-data-stack/actions/workflows/dbt.yml/badge.svg)](https://github.com/asenabeshiktepeli/github-data-stack/actions/workflows/dbt.yml)
+[![daily data](https://github.com/asenabeshiktepeli/github-data-stack/actions/workflows/daily.yml/badge.svg)](https://github.com/asenabeshiktepeli/github-data-stack/actions/workflows/daily.yml)
 
 A small, fully local data stack that tracks my own GitHub repositories (traffic, clones, referrers) and the wider GitHub trend of newly created repositories. It runs every morning on my laptop, tests every layer, and only builds the reporting tables when the tests pass.
 
@@ -76,3 +77,7 @@ Interactive Hype vs. Usage panel (Streamlit):
 pip install -r requirements-app.txt
 streamlit run app.py
 ```
+
+## Live
+
+A GitHub Actions job (`.github/workflows/daily.yml`) runs every morning: it collects GitHub stars and PyPI/npm downloads for the 20 tools, rebuilds the dbt models and commits the result to `public_data/hype_kullanim.csv`. The public page `public/hype_app.py` reads that file. Only public package and repository statistics are collected in the cloud; personal GitHub traffic stays on the local machine.

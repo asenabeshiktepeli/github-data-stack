@@ -1,4 +1,4 @@
-﻿# local only
+# local only
 .venv/
 venv/
 *.duckdb
@@ -18,3 +18,7 @@ data/
 
 # Hype vs. Usage arac listesi (veri degil, ayar)
 !seeds/*.csv
+
+# Public daily output of the Hype vs. Usage job (package/repo stats only)
+!public_data/
+!public_data/*.csv

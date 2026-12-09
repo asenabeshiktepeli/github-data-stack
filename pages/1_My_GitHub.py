@@ -1,65 +1,60 @@
-"""My GitHub: views, clones and referrers collected daily by the data stack.
-
-Reads every table in the gold schema of veri.duckdb, so it keeps working when models change.
-Tables used by the Hype vs. Usage page are skipped here.
-"""
+"""My GitHub: views, visitors, clones and referrers collected daily by the data stack."""
+import altair as alt
+import pandas as pd
 import duckdb
 import streamlit as st
 
 st.set_page_config(page_title="My GitHub", layout="wide")
-SKIP = {"hype_kullanim", "indirme_haftalik"}
+MINE = ["gunluk_trafik", "repo_performansi", "trafik_kaynaklari"]
 
 
 @st.cache_data(ttl=600)
-def tables():
+def q(sql):
     with duckdb.connect("veri.duckdb", read_only=True) as c:
-        rows = c.execute("""select table_name, column_name, data_type
-                            from information_schema.columns
-                            where table_schema = 'gold' order by table_name, ordinal_position""").fetchall()
-    out = {}
-    for t, col, typ in rows:
-        if t not in SKIP:
-            out.setdefault(t, []).append((col, typ))
-    return out
+        return c.execute(sql).df()
 
 
-@st.cache_data(ttl=600)
-def load(t):
-    with duckdb.connect("veri.duckdb", read_only=True) as c:
-        return c.execute(f'select * from gold."{t}"').df()
+def num_cols(df):
+    return [c for c in df.columns if str(df[c].dtype).startswith(("int", "float", "Int", "Float"))]
 
 
 st.title("My GitHub")
-st.caption("Collected daily from the GitHub API by the data stack. GitHub keeps traffic for 14 days only, "
-           "so the history here exists because the robot saves it every day.")
+st.caption("Collected daily from the GitHub API. GitHub keeps traffic for 14 days only, so the history here exists "
+           "because the robot saves it every day. GitHub shows counts, never who the visitors are.")
 
-tabs = tables()
-if not tabs:
-    st.warning("No gold tables found. Run the daily job (calistir.ps1) first.")
-    st.stop()
+t = q("select cast(gun as date) as gun, goruntulenme, tekil_ziyaretci, klon, ziyaret_alan_repo "
+      "from gold.gunluk_trafik order by gun")
+last14 = t[t["gun"] >= t["gun"].max() - pd.Timedelta(days=13)] if len(t) else t
 
-t = st.sidebar.selectbox("Table", sorted(tabs))
-df = load(t)
-cols = dict(tabs[t])
-date_cols = [c for c, typ in cols.items() if typ.upper().startswith(("DATE", "TIMESTAMP"))]
-num_cols = [c for c, typ in cols.items() if any(k in typ.upper() for k in ("INT", "DOUBLE", "DECIMAL", "FLOAT", "HUGEINT"))]
-text_cols = [c for c, typ in cols.items() if typ.upper().startswith("VARCHAR")]
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Views, last 14 days", int(last14["goruntulenme"].sum()))
+c2.metric("Unique visitors (sum of daily)", int(last14["tekil_ziyaretci"].sum()))
+c3.metric("Days with a visit", f"{int((last14['goruntulenme'] > 0).sum())}/{len(last14)}")
+c4.metric("Clones, last 14 days", int(last14["klon"].sum()))
+st.caption("Clones include automated checkouts (for example GitHub Actions CI runs and bots), so they are much "
+           "higher than views and do not mean people downloaded your code.")
 
-st.subheader(t)
-st.caption(f"{len(df)} rows Â· columns: " + ", ".join(cols))
+st.subheader("Daily views and unique visitors")
+long = t.melt("gun", ["goruntulenme", "tekil_ziyaretci"], var_name="metric", value_name="count")
+long["metric"] = long["metric"].map({"goruntulenme": "views", "tekil_ziyaretci": "unique visitors"})
+st.altair_chart(alt.Chart(long).mark_bar().encode(
+    x=alt.X("yearmonthdate(gun):O", title=None, axis=alt.Axis(labelAngle=-45, format="%d %b")),
+    xOffset="metric:N", y=alt.Y("count:Q", title=None),
+    color=alt.Color("metric:N", title=None, scale=alt.Scale(scheme="tableau10")),
+    tooltip=[alt.Tooltip("gun:T", format="%d %b %Y"), "metric", "count"]).properties(height=280))
 
-if date_cols and num_cols:
-    d = date_cols[0]
-    by = st.sidebar.selectbox("Split by", ["(none)"] + text_cols) if text_cols else "(none)"
-    metric = st.sidebar.selectbox("Metric", num_cols)
-    g = df.copy()
-    if by != "(none)":
-        top = g.groupby(by)[metric].sum().nlargest(8).index
-        g = g[g[by].isin(top)].pivot_table(index=d, columns=by, values=metric, aggfunc="sum")
-    else:
-        g = g.groupby(d)[metric].sum().to_frame()
-    st.line_chart(g)
-elif text_cols and num_cols:
-    st.bar_chart(df.groupby(text_cols[0])[num_cols[0]].sum().nlargest(15))
+left, right = st.columns(2)
+for col, name, title in [(left, "repo_performansi", "Repos"), (right, "trafik_kaynaklari", "Where visitors came from")]:
+    with col:
+        st.subheader(title)
+        try:
+            df = q(f"select * from gold.{name}")
+            n = num_cols(df)
+            if n:
+                df = df.sort_values(n[0], ascending=False)
+            st.dataframe(df, hide_index=True)
+        except Exception as e:
+            st.info(f"{name}: {e}")
 
-st.dataframe(df, hide_index=True)
+with st.expander("All daily rows"):
+    st.dataframe(t.sort_values("gun", ascending=False), hide_index=True)

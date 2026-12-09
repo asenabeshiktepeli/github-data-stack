@@ -80,4 +80,4 @@ streamlit run app.py
 
 ## Live
 
-A GitHub Actions job (`.github/workflows/daily.yml`) runs every morning: it collects GitHub stars and PyPI/npm downloads for the 20 tools, rebuilds the dbt models and commits the result to `public_data/hype_kullanim.csv`. The public page `public/hype_app.py` reads that file. Only public package and repository statistics are collected in the cloud; personal GitHub traffic stays on the local machine.
+A GitHub Actions job (`.github/workflows/daily.yml`) runs every morning: it collects GitHub stars and PyPI/npm downloads for the 20 tools, rebuilds the dbt models and commits the result to `public_data/hype_kullanim.csv`. The public page `public/hype_app.py` reads that file: **https://hype-vs-usage.streamlit.app** Only public package and repository statistics are collected in the cloud; personal GitHub traffic stays on the local machine.

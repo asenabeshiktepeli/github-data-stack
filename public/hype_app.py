@@ -28,11 +28,12 @@ if not DATA.exists():
     st.warning("No data yet: the daily job has not run.")
     st.stop()
 df = load()
-st.caption(f"Downloads up to {df['indirme_son_gun'].max()} Â· stars on {df['yildiz_gunu'].max()} Â· "
-           f"sources: PyPI (pypistats.org, without mirrors), npm downloads API, GitHub API Â· "
+st.caption(f"Downloads up to {df['indirme_son_gun'].max()} | stars on {df['yildiz_gunu'].max()} | "
+           f"sources: PyPI (pypistats.org, without mirrors), npm downloads API, GitHub API | "
            f"[pipeline and code]({REPO})")
 
-eko = st.sidebar.selectbox("Ecosystem", sorted(df["ekosistem"].unique()))
+ekos = sorted(df["ekosistem"].unique())
+eko = st.sidebar.selectbox("Ecosystem", ekos, index=ekos.index("pypi") if "pypi" in ekos else 0)
 d = df[df["ekosistem"] == eko]
 kat = st.sidebar.selectbox("Category", ["(all)"] + sorted(d["kategori"].unique()))
 if kat != "(all)":

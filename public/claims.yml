@@ -55,7 +55,7 @@ claims:
              when med < 2 then 'does not hold'
              else 'partly' end as verdict,
         'median net effect ' || coalesce(round(med, 1)::varchar, 'n/a') || ' points' as value,
-        n || ' clean releases; ' || pos || ' of them beat the market. Results arrive 14 days after each release.' as detail
+        n || ' clean releases (PyPI and npm together); ' || pos || ' of them beat the market. A median under 2 points counts as no boost. Results arrive 14 days after each release.' as detail
       from m
 
   - id: langchain-losing-users

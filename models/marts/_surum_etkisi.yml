@@ -18,4 +18,5 @@ models:
         tests:
           - not_null
           - accepted_values:
-              values: ['hazir', 'cakisiyor', 'veri_bekleniyor', 'oncesi_eksik']
+              arguments:
+                values: ['hazir', 'cakisiyor', 'veri_bekleniyor', 'oncesi_eksik']

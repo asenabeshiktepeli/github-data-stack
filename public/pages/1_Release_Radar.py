@@ -11,7 +11,9 @@ st.set_page_config(page_title="Release Radar", layout="wide")
 
 @st.cache_data(ttl=3600)
 def load():
-    return pd.read_csv(DATA, parse_dates=["yayin_gunu"])
+    df = pd.read_csv(DATA, parse_dates=["yayin_gunu"])
+    df["yayin_gunu"] = df["yayin_gunu"].dt.date
+    return df
 
 
 st.title("Release Radar")

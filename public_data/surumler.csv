@@ -1283,6 +1283,7 @@ pypi,dagster,1.13.29,patch,2026-11-05
 pypi,dagster,1.13.30,patch,2026-11-12
 pypi,dagster,1.13.31,patch,2026-11-19
 pypi,dagster,1.13.32,patch,2026-12-04
+pypi,dagster,1.13.33,patch,2026-12-10
 pypi,dbt-core,1.10.15,patch,2025-11-12
 pypi,dbt-core,1.10.16,patch,2025-12-16
 pypi,dbt-core,1.10.17,patch,2025-12-20

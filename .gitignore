@@ -22,3 +22,6 @@ data/
 # Public daily output of the Hype vs. Usage job (package/repo stats only)
 !public_data/
 !public_data/*.csv
+
+# Weekly agent reports contain personal traffic data
+raporlar/

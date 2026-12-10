@@ -1,0 +1,72 @@
+# Claim Check: common beliefs about AI and data tools, re-tested every day against public_data/.
+# Tables available to each query:
+#   hype  = public_data/hype_kullanim.csv  (one row per tool: stars, 30-day downloads, growth, category)
+#   radar = public_data/surum_etkisi.csv   (one row per major/minor release: before/after downloads)
+# Each query must return exactly one row with: verdict ('holds' | 'does not hold' | 'partly' | 'not enough data'),
+# value (short text) and detail (one sentence). Add a claim by adding an entry; the page picks it up.
+claims:
+  - id: stars-mean-usage
+    claim: "More GitHub stars means more usage."
+    method: "Spearman rank correlation between GitHub stars and 30-day downloads, PyPI tools only (npm has too few tools)."
+    sql: |
+      with r as (
+        select rank() over (order by yildiz) as rs, rank() over (order by indirme_30g) as rd
+        from hype where ekosistem = 'pypi'
+      ), c as (select corr(rs, rd) as rho, count(*) as n from r)
+      select
+        case when n < 8 then 'not enough data'
+             when rho >= 0.7 then 'holds'
+             when rho >= 0.4 then 'partly'
+             else 'does not hold' end as verdict,
+        'rank correlation ' || round(rho, 2) as value,
+        n || ' PyPI tools. 1.0 would mean the star ranking and the download ranking are identical; 0 means unrelated.' as detail
+      from c
+
+  - id: ai-sdks-outgrow-data-tools
+    claim: "AI SDKs are growing faster than data tools."
+    method: "Median 30-day download growth of the 'ai-sdk' category against the 'veri' (data tools) category, both ecosystems."
+    sql: |
+      with m as (
+        select median(indirme_buyume_yuzde) filter (where kategori = 'ai-sdk') as ai,
+               median(indirme_buyume_yuzde) filter (where kategori = 'veri') as veri,
+               count(*) filter (where kategori = 'ai-sdk') as n_ai,
+               count(*) filter (where kategori = 'veri') as n_veri
+        from hype
+      )
+      select
+        case when n_ai < 3 or n_veri < 3 then 'not enough data'
+             when ai - veri > 5 then 'holds'
+             when ai - veri < -5 then 'does not hold'
+             else 'partly' end as verdict,
+        'AI SDKs ' || round(ai, 1) || '% vs data tools ' || round(veri, 1) || '%' as value,
+        n_ai || ' AI SDKs and ' || n_veri || ' data tools, last 30 days against the 30 days before. A gap under 5 points counts as no clear difference.' as detail
+      from m
+
+  - id: releases-boost-downloads
+    claim: "A new release gives downloads a boost."
+    method: "Release Radar: for major/minor releases with no other major/minor release within 14 days, the median net effect (own change minus the market's change over the same days)."
+    sql: |
+      with h as (select net_etki_puan from radar where durum = 'hazir' and net_etki_puan is not null),
+      m as (select median(net_etki_puan) as med, count(*) as n,
+                   count(*) filter (where net_etki_puan > 0) as pos from h)
+      select
+        case when n < 10 then 'not enough data'
+             when med > 5 then 'holds'
+             when med < 2 then 'does not hold'
+             else 'partly' end as verdict,
+        'median net effect ' || coalesce(round(med, 1)::varchar, 'n/a') || ' points' as value,
+        n || ' clean releases; ' || pos || ' of them beat the market. Results arrive 14 days after each release.' as detail
+      from m
+
+  - id: langchain-losing-users
+    claim: "LangChain is losing users."
+    method: "30-day download growth of langchain-core (PyPI) against the 30 days before."
+    sql: |
+      select
+        case when count(*) = 0 then 'not enough data'
+             when max(indirme_buyume_yuzde) < -5 then 'holds'
+             when max(indirme_buyume_yuzde) >= 0 then 'does not hold'
+             else 'partly' end as verdict,
+        coalesce(max(indirme_buyume_yuzde)::varchar || '% in 30 days', 'n/a') as value,
+        'Downloads of the core package, which every LangChain app installs. A fall of more than 5% counts as losing users; a smaller fall counts as partly.' as detail
+      from hype where paket = 'langchain-core' and ekosistem = 'pypi'

@@ -1,6 +1,6 @@
 name: daily data
 
-# Every morning: collect public stars/downloads for the Hype vs. Usage tools,
+# Every morning: collect public stars, downloads and release dates for the Hype vs. Usage tools,
 # rebuild the dbt models and commit the public result to public_data/.
 # Only public package/repo statistics are collected here; personal traffic data never leaves the local machine.
 on:
@@ -39,6 +39,8 @@ jobs:
           if errors and len(errors) > 5:
               sys.exit("too many collection errors")
           PY
+      - name: Collect release dates (PyPI and npm registries)
+        run: python toplayicilar/surum_topla.py public_data
       - name: Build (synthetic traffic sample + real public tool data)
         run: |
           mkdir -p live
@@ -52,7 +54,9 @@ jobs:
           import duckdb
           c = duckdb.connect("veri.duckdb", read_only=True)
           c.execute("copy (select * from gold.hype_kullanim order by ekosistem, kategori, arac) to 'public_data/hype_kullanim.csv' (header)")
+          c.execute("copy (select * from gold.surum_etkisi order by yayin_gunu desc, paket) to 'public_data/surum_etkisi.csv' (header)")
           print(c.execute("select count(*), max(indirme_son_gun), max(yildiz_gunu) from gold.hype_kullanim").fetchall())
+          print(c.execute("select durum, count(*) from gold.surum_etkisi group by 1 order by 1").fetchall())
           PY
       - name: Commit data
         run: |

@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: surum_etkisi
+    description: >
+      Release Radar. One row per major/minor release of the Hype vs. Usage tools: average daily
+      downloads 14 days before vs 14 days after the release, the median change of the other packages
+      in the same ecosystem over the same days, and net_etki_puan = own change minus market change.
+      Rows whose windows overlap another major/minor release of the same package are flagged 'cakisiyor'.
+    columns:
+      - name: paket
+        tests: [not_null]
+      - name: surum
+        tests: [not_null]
+      - name: yayin_gunu
+        tests: [not_null]
+      - name: durum
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['hazir', 'cakisiyor', 'veri_bekleniyor', 'oncesi_eksik']

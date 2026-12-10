@@ -81,3 +81,9 @@ streamlit run app.py
 ## Live
 
 A GitHub Actions job (`.github/workflows/daily.yml`) runs every morning: it collects GitHub stars and PyPI/npm downloads for the 20 tools, rebuilds the dbt models and commits the result to `public_data/hype_kullanim.csv`. The public page `public/hype_app.py` reads that file: **https://hype-vs-usage.streamlit.app** Only public package and repository statistics are collected in the cloud; personal GitHub traffic stays on the local machine.
+
+### Release Radar and Claim Check
+
+- **Release Radar** (`models/marts/surum_etkisi.sql`): for every major/minor release of the 20 tools (dates from the PyPI and npm registries), average daily downloads 14 days before vs 14 days after, minus the median change of the other tools in the same ecosystem over the same days. Releases within 14 days of another release are flagged, because their effects cannot be separated.
+- **Claim Check** (`public/claims.yml`): common beliefs about AI and data tools, each with a SQL test that runs against the daily data and returns a verdict. Add a claim by adding an entry.
+- Both are pages of the live app: https://hype-vs-usage.streamlit.app

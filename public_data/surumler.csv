@@ -107,6 +107,7 @@ npm,@anthropic-ai/sdk,1.16.0,minor,2026-12-01
 npm,@anthropic-ai/sdk,1.17.0,minor,2026-12-03
 npm,@anthropic-ai/sdk,1.18.0,minor,2026-12-07
 npm,@anthropic-ai/sdk,1.19.0,minor,2026-12-09
+npm,@anthropic-ai/sdk,1.20.0,minor,2026-12-10
 npm,@modelcontextprotocol/sdk,1.21.1,patch,2025-11-07
 npm,@modelcontextprotocol/sdk,1.21.2,patch,2025-11-13
 npm,@modelcontextprotocol/sdk,1.22.0,minor,2025-11-13
@@ -1174,6 +1175,7 @@ pypi,anthropic,2.16.0,minor,2026-12-01
 pypi,anthropic,2.17.0,minor,2026-12-03
 pypi,anthropic,2.18.0,minor,2026-12-07
 pypi,anthropic,2.19.0,minor,2026-12-09
+pypi,anthropic,2.20.0,minor,2026-12-10
 pypi,crewai-core,1.14.5,patch,2026-05-18
 pypi,crewai-core,1.14.6,patch,2026-05-28
 pypi,crewai-core,1.14.7,patch,2026-06-11
@@ -1474,6 +1476,7 @@ pypi,fastapi,0.165.0,minor,2026-11-18
 pypi,fastapi,0.165.1,patch,2026-12-03
 pypi,fastapi,0.165.2,patch,2026-12-05
 pypi,fastapi,0.166.0,minor,2026-12-09
+pypi,fastapi,0.167.0,minor,2026-12-10
 pypi,great-expectations,1.9.0,minor,2025-11-07
 pypi,great-expectations,1.9.1,patch,2025-11-20
 pypi,great-expectations,1.9.2,patch,2025-12-03

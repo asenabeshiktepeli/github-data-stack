@@ -37,7 +37,11 @@ class WeeklyReport(BaseModel):
 
 class Deps:
     def __init__(self):
-        self.facts: list[str] = []
+        self.by_tool: dict[str, str] = {}  # one entry per tool, even if the model calls it again
+
+    @property
+    def facts(self) -> list[str]:
+        return list(self.by_tool.values())
 
 
 async def mcp_call(tool: str, args: dict) -> object:
@@ -68,9 +72,13 @@ agent = Agent(
     output_type=WeeklyReport,
     retries=3,
     instructions=(
-        "You write Asena's weekly data report. Call all three tools first: my_github_traffic, "
-        "tool_market_movers and release_highlights. Use only numbers that the tools returned, written the same "
-        "way. Do not invent causes. Keep it short and plain."
+        "You write Asena's weekly data report. Call each of the three tools exactly once: my_github_traffic, "
+        "tool_market_movers and release_highlights. Use only numbers that the tools returned, written the same way. "
+        "Do not invent causes or comparisons the tools did not state. "
+        "highlights: one about tools, one about releases, one about her GitHub traffic. "
+        "linkedin_draft: written as Asena in the first person ('I track 20 AI and data tools...'), about the tool and "
+        "release findings only, never her own GitHub traffic, no hashtags, end with one question to readers. "
+        "caveats: limits of the data, e.g. downloads include CI and dependency installs."
     ),
 )
 
@@ -85,7 +93,7 @@ async def my_github_traffic(ctx: RunContext[Deps]) -> str:
     s = (f"My GitHub, {t['from_day']} to {t['to_day']}: {t['views']} views, up to {t['unique_visitors_sum_of_daily']} visitors "
          f"(sum of daily uniques), views on {t['days_with_views']} of 7 days. Top referrers: {ref_txt}. "
          f"Clones ({t['clones']}) are mostly CI and bots.")
-    ctx.deps.facts.append(s)
+    ctx.deps.by_tool['github'] = s
     return s
 
 
@@ -98,7 +106,7 @@ async def tool_market_movers(ctx: RunContext[Deps]) -> str:
     pick = lambda rs: "; ".join(f"{r['arac']} {float(r['growth_pct']):+.0f}% ({_fmt(r['downloads_30d'])} downloads, {_fmt(r['stars'])} stars)" for r in rs)
     s = (f"Tool downloads up to {rows[0]['data_until']}. Fastest: {pick(rows[:3])}. Slowest: {pick(rows[-2:])}. "
          "Downloads include CI and dependency installs.")
-    ctx.deps.facts.append(s)
+    ctx.deps.by_tool['market'] = s
     return s
 
 
@@ -111,7 +119,7 @@ async def release_highlights(ctx: RunContext[Deps]) -> str:
     else:
         s = "Latest measured releases (net effect vs market, points): " + "; ".join(
             f"{r['arac']} {r['surum']} on {str(r['yayin_gunu'])[:10]}: {float(r['net_etki_puan']):+.0f}" for r in rows)
-    ctx.deps.facts.append(s)
+    ctx.deps.by_tool['releases'] = s
     return s
 
 
@@ -120,13 +128,16 @@ _NUM = re.compile(r"\d[\d,.]*")
 
 @agent.output_validator
 async def numbers_must_come_from_tools(ctx: RunContext[Deps], out: WeeklyReport) -> WeeklyReport:
-    if len(ctx.deps.facts) < 3:
+    if len(ctx.deps.by_tool) < 3:
         raise ModelRetry("Call all three tools before writing the report.")
     facts = " ".join(ctx.deps.facts).replace(",", "")
     text = " ".join(out.highlights + [out.linkedin_draft] + out.caveats).replace(",", "")
     unknown = sorted({n.rstrip(".") for n in _NUM.findall(text) if len(n.rstrip(".")) >= 2 and n.rstrip(".") not in facts})
     if unknown:
         raise ModelRetry(f"These numbers are not in the tool results: {', '.join(unknown)}. Use only numbers from the tools.")
+    draft = out.linkedin_draft
+    if "#" in draft or "Asena's" in draft or re.search(r"\b(views|visitors|clones)\b", draft, re.I):
+        raise ModelRetry("linkedin_draft: first person, no hashtags, and leave out her own GitHub traffic (views/visitors/clones).")
     return out
 
 

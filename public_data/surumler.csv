@@ -132,8 +132,6 @@ npm,@modelcontextprotocol/sdk,1.31.0,minor,2026-09-28
 npm,@modelcontextprotocol/sdk,1.32.0,minor,2026-10-02
 npm,@modelcontextprotocol/sdk,1.32.1,patch,2026-10-05
 npm,@modelcontextprotocol/sdk,1.32.2,patch,2026-10-23
-npm,ai,5.0.88,patch,2025-11-06
-npm,ai,5.0.89,patch,2025-11-06
 npm,ai,5.0.90,patch,2025-11-10
 npm,ai,5.0.91,patch,2025-11-10
 npm,ai,5.0.92,patch,2025-11-10
@@ -859,7 +857,9 @@ npm,ai,7.1.3,patch,2026-12-09
 npm,ai,7.1.4,patch,2026-12-09
 npm,ai,5.0.298,patch,2026-12-10
 npm,ai,6.0.346,patch,2026-12-11
-npm,langchain,1.0.3,patch,2025-11-06
+npm,ai,5.0.299,patch,2026-12-12
+npm,ai,6.0.347,patch,2026-12-12
+npm,ai,7.1.5,patch,2026-12-12
 npm,langchain,1.0.4,patch,2025-11-11
 npm,langchain,1.0.5,patch,2025-11-18
 npm,langchain,1.0.6,patch,2025-11-19
@@ -1070,6 +1070,7 @@ npm,openai,7.70.0,minor,2026-12-05
 npm,openai,7.71.0,minor,2026-12-05
 npm,openai,7.72.0,minor,2026-12-09
 npm,openai,7.73.0,minor,2026-12-11
+npm,openai,7.74.0,minor,2026-12-12
 pypi,anthropic,0.72.1,patch,2025-11-11
 pypi,anthropic,0.73.0,minor,2025-11-14
 pypi,anthropic,0.74.0,minor,2025-11-18
@@ -1480,6 +1481,7 @@ pypi,fastapi,0.165.1,patch,2026-12-03
 pypi,fastapi,0.165.2,patch,2026-12-05
 pypi,fastapi,0.166.0,minor,2026-12-09
 pypi,fastapi,0.167.0,minor,2026-12-10
+pypi,fastapi,0.168.0,minor,2026-12-11
 pypi,great-expectations,1.9.0,minor,2025-11-07
 pypi,great-expectations,1.9.1,patch,2025-11-20
 pypi,great-expectations,1.9.2,patch,2025-12-03
@@ -1634,7 +1636,6 @@ pypi,llama-index-core,0.14.23,patch,2026-06-24
 pypi,llama-index-core,0.14.24,patch,2026-08-19
 pypi,llama-index-core,0.14.25,patch,2026-09-21
 pypi,llama-index-core,0.14.26,patch,2026-11-13
-pypi,mcp,1.21.0,minor,2025-11-06
 pypi,mcp,1.21.1,patch,2025-11-13
 pypi,mcp,1.21.2,patch,2025-11-17
 pypi,mcp,1.22.0,minor,2025-11-20
@@ -1790,6 +1791,7 @@ pypi,openai,3.64.0,minor,2026-12-05
 pypi,openai,3.65.0,minor,2026-12-05
 pypi,openai,3.66.0,minor,2026-12-07
 pypi,openai,3.67.0,minor,2026-12-11
+pypi,openai,3.68.0,minor,2026-12-12
 pypi,pandas,3.0.0,major,2026-01-21
 pypi,pandas,3.0.1,patch,2026-02-17
 pypi,pandas,3.0.2,patch,2026-03-31
@@ -1818,7 +1820,6 @@ pypi,polars,1.44.2,patch,2026-09-09
 pypi,polars,2.0.0,major,2026-10-06
 pypi,polars,2.1.0,minor,2026-10-25
 pypi,polars,2.2.0,minor,2026-11-24
-pypi,pydantic-ai-slim,1.11.1,patch,2025-11-06
 pypi,pydantic-ai-slim,1.12.0,minor,2025-11-07
 pypi,pydantic-ai-slim,1.13.0,minor,2025-11-10
 pypi,pydantic-ai-slim,1.14.0,minor,2025-11-10

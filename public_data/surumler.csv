@@ -108,7 +108,6 @@ npm,@anthropic-ai/sdk,1.17.0,minor,2026-12-03
 npm,@anthropic-ai/sdk,1.18.0,minor,2026-12-07
 npm,@anthropic-ai/sdk,1.19.0,minor,2026-12-09
 npm,@anthropic-ai/sdk,1.20.0,minor,2026-12-10
-npm,@modelcontextprotocol/sdk,1.21.1,patch,2025-11-07
 npm,@modelcontextprotocol/sdk,1.21.2,patch,2025-11-13
 npm,@modelcontextprotocol/sdk,1.22.0,minor,2025-11-13
 npm,@modelcontextprotocol/sdk,1.23.0,minor,2025-11-25
@@ -1235,7 +1234,6 @@ pypi,crewai-core,1.15.49,patch,2026-12-03
 pypi,crewai-core,1.15.50,patch,2026-12-04
 pypi,crewai-core,1.15.51,patch,2026-12-08
 pypi,crewai-core,1.15.52,patch,2026-12-11
-pypi,dagster,1.12.1,patch,2025-11-07
 pypi,dagster,1.12.2,patch,2025-11-13
 pypi,dagster,1.12.3,patch,2025-11-20
 pypi,dagster,1.12.4,patch,2025-12-04
@@ -1482,7 +1480,6 @@ pypi,fastapi,0.165.2,patch,2026-12-05
 pypi,fastapi,0.166.0,minor,2026-12-09
 pypi,fastapi,0.167.0,minor,2026-12-10
 pypi,fastapi,0.168.0,minor,2026-12-11
-pypi,great-expectations,1.9.0,minor,2025-11-07
 pypi,great-expectations,1.9.1,patch,2025-11-20
 pypi,great-expectations,1.9.2,patch,2025-12-03
 pypi,great-expectations,1.9.3,patch,2025-12-11
@@ -1517,7 +1514,6 @@ pypi,great-expectations,1.23.2,patch,2026-09-25
 pypi,great-expectations,1.24.0,minor,2026-10-07
 pypi,great-expectations,1.24.1,patch,2026-10-22
 pypi,great-expectations,1.25.0,minor,2026-11-12
-pypi,langchain-core,1.0.4,patch,2025-11-07
 pypi,langchain-core,1.0.5,patch,2025-11-14
 pypi,langchain-core,0.3.80,patch,2025-11-19
 pypi,langchain-core,1.0.6,patch,2025-11-19
@@ -1820,7 +1816,6 @@ pypi,polars,1.44.2,patch,2026-09-09
 pypi,polars,2.0.0,major,2026-10-06
 pypi,polars,2.1.0,minor,2026-10-25
 pypi,polars,2.2.0,minor,2026-11-24
-pypi,pydantic-ai-slim,1.12.0,minor,2025-11-07
 pypi,pydantic-ai-slim,1.13.0,minor,2025-11-10
 pypi,pydantic-ai-slim,1.14.0,minor,2025-11-10
 pypi,pydantic-ai-slim,1.14.1,patch,2025-11-12

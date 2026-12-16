@@ -1074,6 +1074,8 @@ npm,openai,7.72.0,minor,2026-12-09
 npm,openai,7.73.0,minor,2026-12-11
 npm,openai,7.74.0,minor,2026-12-12
 npm,openai,7.74.1,patch,2026-12-14
+npm,openai,7.75.0,minor,2026-12-16
+npm,openai,7.76.0,minor,2026-12-16
 pypi,anthropic,0.72.1,patch,2025-11-11
 pypi,anthropic,0.73.0,minor,2025-11-14
 pypi,anthropic,0.74.0,minor,2025-11-18
@@ -1795,6 +1797,8 @@ pypi,openai,3.67.0,minor,2026-12-11
 pypi,openai,3.68.0,minor,2026-12-12
 pypi,openai,3.69.0,minor,2026-12-14
 pypi,openai,3.69.1,patch,2026-12-14
+pypi,openai,3.70.0,minor,2026-12-16
+pypi,openai,3.71.0,minor,2026-12-16
 pypi,pandas,3.0.0,major,2026-01-21
 pypi,pandas,3.0.1,patch,2026-02-17
 pypi,pandas,3.0.2,patch,2026-03-31

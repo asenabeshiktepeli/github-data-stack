@@ -109,6 +109,7 @@ npm,@anthropic-ai/sdk,1.18.0,minor,2026-12-07
 npm,@anthropic-ai/sdk,1.19.0,minor,2026-12-09
 npm,@anthropic-ai/sdk,1.20.0,minor,2026-12-10
 npm,@anthropic-ai/sdk,1.21.0,minor,2026-12-14
+npm,@anthropic-ai/sdk,1.22.0,minor,2026-12-16
 npm,@modelcontextprotocol/sdk,1.21.2,patch,2025-11-13
 npm,@modelcontextprotocol/sdk,1.22.0,minor,2025-11-13
 npm,@modelcontextprotocol/sdk,1.23.0,minor,2025-11-25
@@ -861,7 +862,10 @@ npm,ai,5.0.300,patch,2026-12-15
 npm,ai,6.0.348,patch,2026-12-15
 npm,ai,7.1.6,patch,2026-12-15
 npm,ai,7.1.7,patch,2026-12-15
-npm,langchain,1.0.4,patch,2025-11-11
+npm,ai,7.1.8,patch,2026-12-16
+npm,ai,7.1.9,patch,2026-12-16
+npm,ai,6.0.349,patch,2026-12-17
+npm,ai,7.1.10,patch,2026-12-17
 npm,langchain,1.0.5,patch,2025-11-18
 npm,langchain,1.0.6,patch,2025-11-19
 npm,langchain,1.1.0,minor,2025-11-24
@@ -1076,7 +1080,7 @@ npm,openai,7.74.0,minor,2026-12-12
 npm,openai,7.74.1,patch,2026-12-14
 npm,openai,7.75.0,minor,2026-12-16
 npm,openai,7.76.0,minor,2026-12-16
-pypi,anthropic,0.72.1,patch,2025-11-11
+npm,openai,7.77.0,minor,2026-12-16
 pypi,anthropic,0.73.0,minor,2025-11-14
 pypi,anthropic,0.74.0,minor,2025-11-18
 pypi,anthropic,0.74.1,patch,2025-11-19
@@ -1185,6 +1189,7 @@ pypi,anthropic,2.18.0,minor,2026-12-07
 pypi,anthropic,2.19.0,minor,2026-12-09
 pypi,anthropic,2.20.0,minor,2026-12-10
 pypi,anthropic,2.21.0,minor,2026-12-14
+pypi,anthropic,2.22.0,minor,2026-12-16
 pypi,crewai-core,1.14.5,patch,2026-05-18
 pypi,crewai-core,1.14.6,patch,2026-05-28
 pypi,crewai-core,1.14.7,patch,2026-06-11
@@ -1799,6 +1804,7 @@ pypi,openai,3.69.0,minor,2026-12-14
 pypi,openai,3.69.1,patch,2026-12-14
 pypi,openai,3.70.0,minor,2026-12-16
 pypi,openai,3.71.0,minor,2026-12-16
+pypi,openai,3.72.0,minor,2026-12-16
 pypi,pandas,3.0.0,major,2026-01-21
 pypi,pandas,3.0.1,patch,2026-02-17
 pypi,pandas,3.0.2,patch,2026-03-31
@@ -2029,6 +2035,7 @@ pypi,pydantic-ai-slim,2.79.0,minor,2026-12-04
 pypi,pydantic-ai-slim,1.107.12,patch,2026-12-09
 pypi,pydantic-ai-slim,2.80.0,minor,2026-12-09
 pypi,pydantic-ai-slim,2.81.0,minor,2026-12-11
+pypi,pydantic-ai-slim,2.82.0,minor,2026-12-16
 pypi,streamlit,1.52.0,minor,2025-12-04
 pypi,streamlit,1.52.1,patch,2025-12-05
 pypi,streamlit,1.52.2,patch,2025-12-17

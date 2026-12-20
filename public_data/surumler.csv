@@ -1,5 +1,4 @@
 ekosistem,paket,surum,surum_turu,yayin_tarihi
-npm,@anthropic-ai/sdk,0.69.0,minor,2025-11-14
 npm,@anthropic-ai/sdk,0.70.0,minor,2025-11-18
 npm,@anthropic-ai/sdk,0.70.1,patch,2025-11-20
 npm,@anthropic-ai/sdk,0.71.0,minor,2025-11-24
@@ -1089,7 +1088,7 @@ npm,openai,7.75.0,minor,2026-12-16
 npm,openai,7.76.0,minor,2026-12-16
 npm,openai,7.77.0,minor,2026-12-16
 npm,openai,7.79.0,minor,2026-12-18
-pypi,anthropic,0.73.0,minor,2025-11-14
+npm,openai,7.80.0,minor,2026-12-19
 pypi,anthropic,0.74.0,minor,2025-11-18
 pypi,anthropic,0.74.1,patch,2025-11-19
 pypi,anthropic,0.75.0,minor,2025-11-24
@@ -1537,7 +1536,6 @@ pypi,great-expectations,1.23.2,patch,2026-09-25
 pypi,great-expectations,1.24.0,minor,2026-10-07
 pypi,great-expectations,1.24.1,patch,2026-10-22
 pypi,great-expectations,1.25.0,minor,2026-11-12
-pypi,langchain-core,1.0.5,patch,2025-11-14
 pypi,langchain-core,0.3.80,patch,2025-11-19
 pypi,langchain-core,1.0.6,patch,2025-11-19
 pypi,langchain-core,1.0.7,patch,2025-11-19
@@ -1844,7 +1842,6 @@ pypi,polars,1.44.2,patch,2026-09-09
 pypi,polars,2.0.0,major,2026-10-06
 pypi,polars,2.1.0,minor,2026-10-25
 pypi,polars,2.2.0,minor,2026-11-24
-pypi,pydantic-ai-slim,1.17.0,minor,2025-11-14
 pypi,pydantic-ai-slim,1.18.0,minor,2025-11-15
 pypi,pydantic-ai-slim,1.19.0,minor,2025-11-18
 pypi,pydantic-ai-slim,1.20.0,minor,2025-11-19
@@ -2045,6 +2042,7 @@ pypi,pydantic-ai-slim,1.107.12,patch,2026-12-09
 pypi,pydantic-ai-slim,2.80.0,minor,2026-12-09
 pypi,pydantic-ai-slim,2.81.0,minor,2026-12-11
 pypi,pydantic-ai-slim,2.82.0,minor,2026-12-16
+pypi,pydantic-ai-slim,2.83.0,minor,2026-12-19
 pypi,streamlit,1.52.0,minor,2025-12-04
 pypi,streamlit,1.52.1,patch,2025-12-05
 pypi,streamlit,1.52.2,patch,2025-12-17

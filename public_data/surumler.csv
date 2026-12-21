@@ -872,6 +872,8 @@ npm,ai,7.1.13,patch,2026-12-17
 npm,ai,7.1.14,patch,2026-12-17
 npm,ai,6.0.351,patch,2026-12-18
 npm,ai,7.1.15,patch,2026-12-18
+npm,ai,5.0.302,patch,2026-12-20
+npm,ai,7.1.16,patch,2026-12-20
 npm,langchain,1.0.5,patch,2025-11-18
 npm,langchain,1.0.6,patch,2025-11-19
 npm,langchain,1.1.0,minor,2025-11-24
@@ -1636,6 +1638,7 @@ pypi,langchain-core,1.9.2,patch,2026-12-07
 pypi,langchain-core,1.9.3,patch,2026-12-09
 pypi,langchain-core,1.9.4,patch,2026-12-10
 pypi,langchain-core,1.9.5,patch,2026-12-14
+pypi,langchain-core,1.9.6,patch,2026-12-21
 pypi,llama-index-core,0.14.9,patch,2025-12-02
 pypi,llama-index-core,0.14.10,patch,2025-12-04
 pypi,llama-index-core,0.14.12,patch,2025-12-30
@@ -1842,7 +1845,6 @@ pypi,polars,1.44.2,patch,2026-09-09
 pypi,polars,2.0.0,major,2026-10-06
 pypi,polars,2.1.0,minor,2026-10-25
 pypi,polars,2.2.0,minor,2026-11-24
-pypi,pydantic-ai-slim,1.18.0,minor,2025-11-15
 pypi,pydantic-ai-slim,1.19.0,minor,2025-11-18
 pypi,pydantic-ai-slim,1.20.0,minor,2025-11-19
 pypi,pydantic-ai-slim,1.21.0,minor,2025-11-21

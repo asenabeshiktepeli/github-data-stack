@@ -110,6 +110,7 @@ npm,@anthropic-ai/sdk,1.20.0,minor,2026-12-10
 npm,@anthropic-ai/sdk,1.21.0,minor,2026-12-14
 npm,@anthropic-ai/sdk,1.22.0,minor,2026-12-16
 npm,@anthropic-ai/sdk,1.23.0,minor,2026-12-18
+npm,@anthropic-ai/sdk,1.24.0,minor,2026-12-21
 npm,@modelcontextprotocol/sdk,1.23.0,minor,2025-11-25
 npm,@modelcontextprotocol/sdk,1.24.0,minor,2025-12-02
 npm,@modelcontextprotocol/sdk,1.24.1,patch,2025-12-02
@@ -874,6 +875,9 @@ npm,ai,6.0.351,patch,2026-12-18
 npm,ai,7.1.15,patch,2026-12-18
 npm,ai,5.0.302,patch,2026-12-20
 npm,ai,7.1.16,patch,2026-12-20
+npm,ai,5.0.303,patch,2026-12-21
+npm,ai,6.0.352,patch,2026-12-21
+npm,ai,7.1.17,patch,2026-12-21
 npm,langchain,1.0.5,patch,2025-11-18
 npm,langchain,1.0.6,patch,2025-11-19
 npm,langchain,1.1.0,minor,2025-11-24
@@ -1200,6 +1204,7 @@ pypi,anthropic,2.20.0,minor,2026-12-10
 pypi,anthropic,2.21.0,minor,2026-12-14
 pypi,anthropic,2.22.0,minor,2026-12-16
 pypi,anthropic,2.23.0,minor,2026-12-18
+pypi,anthropic,2.24.0,minor,2026-12-21
 pypi,crewai-core,1.14.5,patch,2026-05-18
 pypi,crewai-core,1.14.6,patch,2026-05-28
 pypi,crewai-core,1.14.7,patch,2026-06-11
@@ -1504,6 +1509,7 @@ pypi,fastapi,0.168.0,minor,2026-12-11
 pypi,fastapi,0.168.1,patch,2026-12-14
 pypi,fastapi,0.168.2,patch,2026-12-17
 pypi,fastapi,0.168.3,patch,2026-12-17
+pypi,fastapi,0.168.4,patch,2026-12-21
 pypi,great-expectations,1.9.1,patch,2025-11-20
 pypi,great-expectations,1.9.2,patch,2025-12-03
 pypi,great-expectations,1.9.3,patch,2025-12-11
@@ -2069,3 +2075,4 @@ pypi,streamlit,1.66.0,minor,2026-10-14
 pypi,streamlit,1.66.1,patch,2026-10-21
 pypi,streamlit,1.67.0,minor,2026-11-05
 pypi,streamlit,1.68.0,minor,2026-12-01
+pypi,streamlit,1.69.0,minor,2026-12-21

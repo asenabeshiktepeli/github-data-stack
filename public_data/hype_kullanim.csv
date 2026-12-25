@@ -1,21 +1,21 @@
 arac,ekosistem,paket,github_repo,kategori,yildiz,yildiz_7g_artis,indirme_30g,indirme_onceki_30g,indirme_buyume_yuzde,yildiz_basina_indirme,ilgi_sirasi,kullanim_sirasi,hype_farki,kategori_ilgi_sirasi,kategori_kullanim_sirasi,kategori_hype_farki,kategori_arac_sayisi,gun_sayisi_30g,indirme_son_gun,yildiz_gunu
-LangChain (JS),npm,langchain,langchain-ai/langchainjs,ai-framework,18409,10,17632662,17660428,-0.2,957.8,2,5,3,1,1,0,1,30,2026-12-24,2026-12-24
-Anthropic SDK (TypeScript),npm,@anthropic-ai/sdk,anthropics/anthropic-sdk-typescript,ai-sdk,2229,9,336741493,300657522,12.0,151072.9,5,2,-3,4,2,-2,4,30,2026-12-24,2026-12-24
-MCP SDK (TypeScript),npm,@modelcontextprotocol/sdk,modelcontextprotocol/typescript-sdk,ai-sdk,13984,50,410410873,388499623,5.6,29348.6,3,1,-2,2,1,-1,4,30,2026-12-24,2026-12-24
-OpenAI SDK (Node),npm,openai,openai/openai-node,ai-sdk,11336,18,275297738,254195138,8.3,24285.3,4,3,-1,3,3,0,4,30,2026-12-24,2026-12-24
-Vercel AI SDK,npm,ai,vercel/ai,ai-sdk,28720,113,204788258,197781010,3.5,7130.5,1,4,3,1,4,3,4,30,2026-12-24,2026-12-24
-CrewAI,pypi,crewai-core,crewAIInc/crewAI,ai-ajan,62208,224,2011706,1966717,2.3,32.3,3,15,12,1,2,1,2,30,2026-12-23,2026-12-24
-Pydantic AI,pypi,pydantic-ai-slim,pydantic/pydantic-ai,ai-ajan,21904,156,40926424,37038669,10.5,1868.4,11,9,-2,2,1,-1,2,30,2026-12-23,2026-12-24
-LangChain (Python),pypi,langchain-core,langchain-ai/langchain,ai-framework,151139,240,161268691,159244440,1.3,1067.0,1,6,5,1,1,0,2,30,2026-12-23,2026-12-24
-LlamaIndex,pypi,llama-index-core,run-llama/llama_index,ai-framework,53376,102,5249838,5602917,-6.3,98.4,4,14,10,2,2,0,2,30,2026-12-23,2026-12-24
-Anthropic SDK (Python),pypi,anthropic,anthropics/anthropic-sdk-python,ai-sdk,4217,39,224959057,210858309,6.7,53345.8,15,5,-10,3,3,0,3,30,2026-12-23,2026-12-24
-MCP SDK (Python),pypi,mcp,modelcontextprotocol/python-sdk,ai-sdk,25240,56,407263403,332025129,22.7,16135.6,10,4,-6,2,2,0,3,30,2026-12-23,2026-12-24
-OpenAI SDK (Python),pypi,openai,openai/openai-python,ai-sdk,32442,46,417294652,384865035,8.4,12862.8,9,3,-6,1,1,0,3,30,2026-12-23,2026-12-24
-Dagster,pypi,dagster,dagster-io/dagster,veri,16584,29,10818834,10834889,-0.1,652.4,12,13,1,5,7,2,7,30,2026-12-23,2026-12-24
-DuckDB (Python),pypi,duckdb,duckdb/duckdb,veri,44372,321,133159858,84031941,58.5,3001.0,7,7,0,3,2,-1,7,30,2026-12-23,2026-12-24
-Great Expectations,pypi,great-expectations,fivetran/great_expectations,veri,12008,16,18760176,19287605,-2.7,1562.3,14,12,-2,7,6,-1,7,30,2026-12-23,2026-12-24
-Polars,pypi,polars,pola-rs/polars,veri,40875,80,85281527,69878189,22.0,2086.4,8,8,0,4,3,-1,7,30,2026-12-23,2026-12-24
-Streamlit,pypi,streamlit,streamlit/streamlit,veri,46952,146,22433285,23125361,-3.0,477.8,6,11,5,2,5,3,7,30,2026-12-23,2026-12-24
-dbt (Python),pypi,dbt-core,dbt-labs/dbt-core,veri,14344,42,24898354,24745076,0.6,1735.8,13,10,-3,6,4,-2,7,30,2026-12-23,2026-12-24
-pandas,pypi,pandas,pandas-dev/pandas,veri,50918,112,757263125,710918731,6.5,14872.2,5,1,-4,1,1,0,7,30,2026-12-23,2026-12-24
-FastAPI,pypi,fastapi,fastapi/fastapi,web,105590,102,587485524,551757060,6.5,5563.8,2,2,0,1,1,0,1,30,2026-12-23,2026-12-24
+LangChain (JS),npm,langchain,langchain-ai/langchainjs,ai-framework,18409,10,17525499,17623817,-0.6,952.0,2,5,3,1,1,0,1,30,2026-12-25,2026-12-25
+Anthropic SDK (TypeScript),npm,@anthropic-ai/sdk,anthropics/anthropic-sdk-typescript,ai-sdk,2233,11,337391767,302603397,11.5,151093.5,5,2,-3,4,2,-2,4,30,2026-12-25,2026-12-25
+MCP SDK (TypeScript),npm,@modelcontextprotocol/sdk,modelcontextprotocol/typescript-sdk,ai-sdk,13990,52,410938109,389305448,5.6,29373.7,3,1,-2,2,1,-1,4,30,2026-12-25,2026-12-25
+OpenAI SDK (Node),npm,openai,openai/openai-node,ai-sdk,11336,17,274528525,255449037,7.5,24217.4,4,3,-1,3,3,0,4,30,2026-12-25,2026-12-25
+Vercel AI SDK,npm,ai,vercel/ai,ai-sdk,28730,96,204127035,198647433,2.8,7105.0,1,4,3,1,4,3,4,30,2026-12-25,2026-12-25
+CrewAI,pypi,crewai-core,crewAIInc/crewAI,ai-ajan,62245,235,2019829,1970500,2.5,32.4,3,15,12,1,2,1,2,30,2026-12-24,2026-12-25
+Pydantic AI,pypi,pydantic-ai-slim,pydantic/pydantic-ai,ai-ajan,21935,172,40589626,38053567,6.7,1850.5,11,9,-2,2,1,-1,2,30,2026-12-24,2026-12-25
+LangChain (Python),pypi,langchain-core,langchain-ai/langchain,ai-framework,151176,237,160360695,161044382,-0.4,1060.8,1,6,5,1,1,0,2,30,2026-12-24,2026-12-25
+LlamaIndex,pypi,llama-index-core,run-llama/llama_index,ai-framework,53381,91,5183760,5729538,-9.5,97.1,4,14,10,2,2,0,2,30,2026-12-24,2026-12-25
+Anthropic SDK (Python),pypi,anthropic,anthropics/anthropic-sdk-python,ai-sdk,4217,33,223848464,215481384,3.9,53082.4,15,5,-10,3,3,0,3,30,2026-12-24,2026-12-25
+MCP SDK (Python),pypi,mcp,modelcontextprotocol/python-sdk,ai-sdk,25250,58,410541511,338088637,21.4,16259.1,10,4,-6,2,2,0,3,30,2026-12-24,2026-12-25
+OpenAI SDK (Python),pypi,openai,openai/openai-python,ai-sdk,32446,42,416775045,391426928,6.5,12845.2,9,3,-6,1,1,0,3,30,2026-12-24,2026-12-25
+Dagster,pypi,dagster,dagster-io/dagster,veri,16586,25,10629475,11108648,-4.3,640.9,12,13,1,5,7,2,7,30,2026-12-24,2026-12-25
+DuckDB (Python),pypi,duckdb,duckdb/duckdb,veri,44421,330,133791529,86258099,55.1,3011.9,7,7,0,3,2,-1,7,30,2026-12-24,2026-12-25
+Great Expectations,pypi,great-expectations,fivetran/great_expectations,veri,12010,15,18683344,19389594,-3.6,1555.6,14,12,-2,7,6,-1,7,30,2026-12-24,2026-12-25
+Polars,pypi,polars,pola-rs/polars,veri,40898,87,84797409,71705766,18.3,2073.4,8,8,0,4,3,-1,7,30,2026-12-24,2026-12-25
+Streamlit,pypi,streamlit,streamlit/streamlit,veri,46968,148,22209503,23483057,-5.4,472.9,6,11,5,2,5,3,7,30,2026-12-24,2026-12-25
+dbt (Python),pypi,dbt-core,dbt-labs/dbt-core,veri,14351,39,24600121,25234599,-2.5,1714.2,13,10,-3,6,4,-2,7,30,2026-12-24,2026-12-25
+pandas,pypi,pandas,pandas-dev/pandas,veri,50923,103,756742059,719517331,5.2,14860.5,5,1,-4,1,1,0,7,30,2026-12-24,2026-12-25
+FastAPI,pypi,fastapi,fastapi/fastapi,web,105642,121,585476268,561810795,4.2,5542.1,2,2,0,1,1,0,1,30,2026-12-24,2026-12-25

@@ -877,6 +877,8 @@ npm,ai,7.1.20,patch,2026-12-23
 npm,ai,5.0.304,patch,2026-12-27
 npm,ai,6.0.354,patch,2026-12-27
 npm,ai,7.1.21,patch,2026-12-27
+npm,ai,6.0.355,patch,2026-12-29
+npm,ai,7.1.22,patch,2026-12-29
 npm,langchain,1.1.0,minor,2025-11-24
 npm,langchain,1.1.1,patch,2025-11-24
 npm,langchain,1.1.2,patch,2025-12-02
@@ -972,6 +974,8 @@ npm,langchain,1.6.11,patch,2026-12-08
 npm,langchain,1.6.12,patch,2026-12-14
 npm,langchain,1.6.13,patch,2026-12-18
 npm,langchain,1.6.14,patch,2026-12-22
+npm,langchain,1.6.15,patch,2026-12-29
+npm,langchain,1.6.16,patch,2026-12-29
 npm,openai,6.10.0,minor,2025-12-04
 npm,openai,6.13.0,minor,2025-12-15
 npm,openai,6.14.0,minor,2025-12-16
@@ -1512,6 +1516,9 @@ pypi,fastapi,0.168.4,patch,2026-12-21
 pypi,fastapi,0.168.5,patch,2026-12-25
 pypi,fastapi,0.169.0,minor,2026-12-27
 pypi,fastapi,0.169.1,patch,2026-12-27
+pypi,fastapi,0.170.0,minor,2026-12-28
+pypi,fastapi,0.170.1,patch,2026-12-28
+pypi,fastapi,0.170.2,patch,2026-12-29
 pypi,great-expectations,1.9.2,patch,2025-12-03
 pypi,great-expectations,1.9.3,patch,2025-12-11
 pypi,great-expectations,1.10.0,minor,2025-12-18
@@ -1643,6 +1650,7 @@ pypi,langchain-core,1.9.4,patch,2026-12-10
 pypi,langchain-core,1.9.5,patch,2026-12-14
 pypi,langchain-core,1.9.6,patch,2026-12-21
 pypi,langchain-core,1.9.7,patch,2026-12-26
+pypi,langchain-core,1.9.8,patch,2026-12-29
 pypi,llama-index-core,0.14.9,patch,2025-12-02
 pypi,llama-index-core,0.14.10,patch,2025-12-04
 pypi,llama-index-core,0.14.12,patch,2025-12-30
@@ -2047,6 +2055,7 @@ pypi,pydantic-ai-slim,2.81.0,minor,2026-12-11
 pypi,pydantic-ai-slim,2.82.0,minor,2026-12-16
 pypi,pydantic-ai-slim,2.83.0,minor,2026-12-19
 pypi,pydantic-ai-slim,2.84.0,minor,2026-12-23
+pypi,pydantic-ai-slim,2.85.0,minor,2026-12-28
 pypi,streamlit,1.52.0,minor,2025-12-04
 pypi,streamlit,1.52.1,patch,2025-12-05
 pypi,streamlit,1.52.2,patch,2025-12-17

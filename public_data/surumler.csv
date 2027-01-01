@@ -1520,6 +1520,7 @@ pypi,fastapi,0.170.5,patch,2026-12-30
 pypi,fastapi,0.170.6,patch,2026-12-30
 pypi,fastapi,0.170.7,patch,2026-12-30
 pypi,fastapi,0.170.8,patch,2026-12-30
+pypi,fastapi,0.170.9,patch,2026-12-31
 pypi,great-expectations,1.9.2,patch,2025-12-03
 pypi,great-expectations,1.9.3,patch,2025-12-11
 pypi,great-expectations,1.10.0,minor,2025-12-18
@@ -1860,7 +1861,6 @@ pypi,polars,1.44.2,patch,2026-09-09
 pypi,polars,2.0.0,major,2026-10-06
 pypi,polars,2.1.0,minor,2026-10-25
 pypi,polars,2.2.0,minor,2026-11-24
-pypi,pydantic-ai-slim,1.23.0,minor,2025-11-26
 pypi,pydantic-ai-slim,1.24.0,minor,2025-11-27
 pypi,pydantic-ai-slim,1.25.0,minor,2025-11-28
 pypi,pydantic-ai-slim,1.25.1,patch,2025-11-28

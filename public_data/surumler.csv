@@ -130,8 +130,6 @@ npm,@modelcontextprotocol/sdk,1.32.0,minor,2026-10-02
 npm,@modelcontextprotocol/sdk,1.32.1,patch,2026-10-05
 npm,@modelcontextprotocol/sdk,1.32.2,patch,2026-10-23
 npm,@modelcontextprotocol/sdk,1.32.3,patch,2026-12-17
-npm,ai,5.0.103,patch,2025-11-27
-npm,ai,5.0.104,patch,2025-11-27
 npm,ai,5.0.105,patch,2025-12-01
 npm,ai,5.0.106,patch,2025-12-02
 npm,ai,5.0.107,patch,2025-12-05
@@ -1861,7 +1859,6 @@ pypi,polars,1.44.2,patch,2026-09-09
 pypi,polars,2.0.0,major,2026-10-06
 pypi,polars,2.1.0,minor,2026-10-25
 pypi,polars,2.2.0,minor,2026-11-24
-pypi,pydantic-ai-slim,1.24.0,minor,2025-11-27
 pypi,pydantic-ai-slim,1.25.0,minor,2025-11-28
 pypi,pydantic-ai-slim,1.25.1,patch,2025-11-28
 pypi,pydantic-ai-slim,1.26.0,minor,2025-12-03
